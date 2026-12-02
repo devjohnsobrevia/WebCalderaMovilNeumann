@@ -103,6 +103,223 @@
     });
   }
 
+  // Scroll-driven Boiler Studio Frame Sequence
+  const sequenceSection = document.getElementById('diseno');
+  const sequenceCanvas = document.getElementById('boiler-sequence-canvas');
+  const sequenceProgressBar = document.getElementById('sequence-progress-bar');
+  const glassCards = document.querySelectorAll('.glass-card[data-start]');
+
+  if (sequenceSection && sequenceCanvas) {
+    const ctx = sequenceCanvas.getContext('2d', { alpha: false });
+    const TOTAL_FRAMES = 240;
+    const frames = new Array(TOTAL_FRAMES);
+    const loaded = new Array(TOTAL_FRAMES).fill(false);
+    const cardMeta = Array.from(glassCards).map((el) => ({
+      el,
+      start: parseFloat(el.dataset.start || '0'),
+      end: parseFloat(el.dataset.end || '1')
+    }));
+
+    let smoothProgress = 0;
+    let currentFrameIndex = 0;
+    let lastDrawnFrame = -1;
+    let needsRedraw = true;
+    let rafId = null;
+
+    function getNearestLoadedImage(index) {
+      if (loaded[index] && frames[index]) return frames[index];
+      for (let d = 1; d < TOTAL_FRAMES; d++) {
+        if (index - d >= 0 && loaded[index - d] && frames[index - d]) {
+          return frames[index - d];
+        }
+        if (index + d < TOTAL_FRAMES && loaded[index + d] && frames[index + d]) {
+          return frames[index + d];
+        }
+      }
+      return null;
+    }
+
+    function drawCoverFrame(index) {
+      if (!ctx) return;
+      const img = getNearestLoadedImage(index);
+      if (!img) return;
+
+      const rect = sequenceCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.round(rect.width * dpr);
+      const ch = Math.round(rect.height * dpr);
+
+      if (sequenceCanvas.width !== cw || sequenceCanvas.height !== ch) {
+        sequenceCanvas.width = cw;
+        sequenceCanvas.height = ch;
+      }
+
+      const iw = img.naturalWidth || 1280;
+      const ih = img.naturalHeight || 720;
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const alignX = window.innerWidth <= 768 ? 0.56 : 0.5;
+      const alignY = 0.5;
+      const dx = (cw - dw) * alignX;
+      const dy = (ch - dh) * alignY;
+
+      ctx.drawImage(img, dx, dy, dw, dh);
+      lastDrawnFrame = index;
+      needsRedraw = false;
+    }
+
+    function loadFrame(index) {
+      return new Promise((resolve) => {
+        if (frames[index]) {
+          resolve();
+          return;
+        }
+        const img = new Image();
+        img.decoding = 'async';
+        const frameNum = String(index + 1).padStart(3, '0');
+        img.onload = () => {
+          loaded[index] = true;
+          if (
+            index === currentFrameIndex ||
+            Math.abs(index - currentFrameIndex) <= 8 ||
+            lastDrawnFrame === -1
+          ) {
+            needsRedraw = true;
+            drawCoverFrame(currentFrameIndex);
+          }
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = `assets/CalderaEstudioFrames/frame_${frameNum}.webp`;
+        frames[index] = img;
+      });
+    }
+
+    async function preloadQueue(indices, concurrency) {
+      let cursor = 0;
+      async function worker() {
+        while (cursor < indices.length) {
+          const nextIndex = indices[cursor++];
+          await loadFrame(nextIndex);
+        }
+      }
+      const workers = [];
+      const count = Math.min(concurrency, indices.length);
+      for (let i = 0; i < count; i++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
+    }
+
+    loadFrame(0);
+
+    if (prefersReducedMotion) {
+      window.addEventListener('resize', () => {
+        needsRedraw = true;
+        drawCoverFrame(0);
+      });
+    } else {
+      const passOne = [];
+      const passOneSet = new Set([0]);
+      for (let i = 8; i < TOTAL_FRAMES; i += 8) {
+        passOne.push(i);
+        passOneSet.add(i);
+      }
+      if (!passOneSet.has(TOTAL_FRAMES - 1)) {
+        passOne.push(TOTAL_FRAMES - 1);
+        passOneSet.add(TOTAL_FRAMES - 1);
+      }
+
+      const passTwo = [];
+      for (let i = 1; i < TOTAL_FRAMES; i++) {
+        if (!passOneSet.has(i)) {
+          passTwo.push(i);
+        }
+      }
+
+      preloadQueue(passOne, 6).then(() => preloadQueue(passTwo, 8));
+
+      function getTargetProgress() {
+        const rect = sequenceSection.getBoundingClientRect();
+        const scrollable = Math.max(sequenceSection.offsetHeight - window.innerHeight, 1);
+        return Math.min(Math.max(-rect.top / scrollable, 0), 1);
+      }
+
+      function updateGlassCards(progress) {
+        const fade = 0.04;
+        cardMeta.forEach(({ el, start, end }) => {
+          let opacity = 0;
+          let translateY = progress < start ? 22 : -16;
+
+          if (progress >= start && progress <= end) {
+            if (progress < start + fade) {
+              const t = (progress - start) / fade;
+              opacity = t;
+              translateY = (1 - t) * 22;
+            } else if (progress > end - fade) {
+              const t = (end - progress) / fade;
+              opacity = t;
+              translateY = -(1 - t) * 16;
+            } else {
+              opacity = 1;
+              translateY = 0;
+            }
+          }
+
+          el.style.opacity = opacity.toFixed(3);
+          el.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
+          el.style.pointerEvents = opacity > 0.5 ? 'auto' : 'none';
+        });
+      }
+
+      function renderSequenceTick() {
+        const targetProgress = getTargetProgress();
+        const diff = targetProgress - smoothProgress;
+
+        if (Math.abs(diff) < 0.0004) {
+          smoothProgress = targetProgress;
+          rafId = null;
+        } else {
+          smoothProgress += diff * 0.18;
+          rafId = window.requestAnimationFrame(renderSequenceTick);
+        }
+
+        currentFrameIndex = Math.min(
+          TOTAL_FRAMES - 1,
+          Math.max(0, Math.round(smoothProgress * (TOTAL_FRAMES - 1)))
+        );
+
+        if (currentFrameIndex !== lastDrawnFrame || needsRedraw) {
+          drawCoverFrame(currentFrameIndex);
+        }
+
+        if (sequenceProgressBar) {
+          sequenceProgressBar.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
+        }
+
+        updateGlassCards(smoothProgress);
+      }
+
+      function scheduleSequenceUpdate() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(renderSequenceTick);
+        }
+      }
+
+      smoothProgress = getTargetProgress();
+      renderSequenceTick();
+
+      window.addEventListener('scroll', scheduleSequenceUpdate, { passive: true });
+      window.addEventListener('resize', () => {
+        needsRedraw = true;
+        scheduleSequenceUpdate();
+      });
+    }
+  }
+
   // Interactive Boiler Studio Anatomy
   const anatomyData = {
     cabina: {

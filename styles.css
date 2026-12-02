@@ -487,6 +487,124 @@ a {
   transform: translateY(0);
 }
 
+/* Scroll Sequence & Glassmorphism Cards */
+.scroll-sequence {
+  position: relative;
+  height: 560vh;
+  background-color: #0B0D10;
+}
+
+.scroll-sequence-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0B0D10 url("assets/CalderaEstudioFrames/frame_001.webp") center / cover no-repeat;
+}
+
+.scroll-sequence-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-sequence-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(11, 13, 16, 0) 42%, rgba(11, 13, 16, 0.56) 100%),
+    linear-gradient(180deg, rgba(11, 13, 16, 0.42) 0%, rgba(11, 13, 16, 0) 20%, rgba(11, 13, 16, 0) 76%, rgba(11, 13, 16, 0.62) 100%);
+}
+
+.scroll-sequence-cards {
+  position: absolute;
+  inset: 0;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.glass-card {
+  position: absolute;
+  width: min(21rem, calc(100vw - 2.5rem));
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(145deg, rgba(22, 27, 35, 0.38) 0%, rgba(11, 14, 19, 0.26) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(242, 244, 247, 0.16);
+  border-left: 2px solid #E26922;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 36px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  will-change: opacity, transform;
+}
+
+.glass-card h2 {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #F2F4F7;
+  max-width: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card p {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.52;
+  color: #E2E7EE;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card .glass-card-meta {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(242, 244, 247, 0.14);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #F2F4F7;
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-card-bl {
+  left: clamp(1.25rem, 4vw, 3.25rem);
+  bottom: clamp(2.25rem, 6vh, 4rem);
+}
+
+.glass-card-br {
+  right: clamp(1.25rem, 4vw, 3.25rem);
+  bottom: clamp(2.25rem, 6vh, 4rem);
+}
+
+.glass-card-tl {
+  left: clamp(1.25rem, 4vw, 3.25rem);
+  top: calc(72px + clamp(1.5rem, 4vh, 2.75rem));
+}
+
+.scroll-sequence-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(242, 244, 247, 0.12);
+  pointer-events: none;
+}
+
+.scroll-sequence-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #E26922;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
 /* Sections */
 .section {
   padding-block: clamp(4.75rem, 8.5vw, 7.5rem);
@@ -1090,6 +1208,22 @@ h3 {
     font-size: clamp(2.25rem, 10vw, 3.15rem);
   }
 
+  .scroll-sequence {
+    height: 460vh;
+  }
+
+  .glass-card,
+  .glass-card-bl,
+  .glass-card-br,
+  .glass-card-tl {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.5rem;
+    top: auto;
+    width: auto;
+    padding: 0.95rem 1.1rem;
+  }
+
   .editorial-row,
   .editorial-row-reverse {
     grid-template-columns: 1fr;
@@ -1132,6 +1266,47 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .scroll-sequence {
+    height: auto;
+    padding-bottom: 3rem;
+  }
+
+  .scroll-sequence-sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    background: none;
+  }
+
+  .scroll-sequence-canvas {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .scroll-sequence-vignette,
+  .scroll-sequence-progress {
+    display: none;
+  }
+
+  .scroll-sequence-cards {
+    position: relative;
+    padding: 2rem clamp(1.25rem, 4vw, 3.25rem) 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    pointer-events: auto;
+  }
+
+  .glass-card,
+  .glass-card-bl,
+  .glass-card-br,
+  .glass-card-tl {
+    position: static;
+    width: auto;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .hero-media img,

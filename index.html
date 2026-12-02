@@ -16,6 +16,7 @@
       document.documentElement.dataset.theme = 'dark';
     }
   </script>
+  <link rel="preload" as="image" href="assets/CalderaEstudioFrames/frame_001.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -49,6 +50,7 @@
 
       <div class="header-actions">
         <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#diseno">Diseño</a>
           <a href="#arquitectura">Arquitectura</a>
           <a href="#despliegue">Despliegue</a>
           <a href="#especificaciones">Especificaciones</a>
@@ -88,6 +90,7 @@
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Navegación móvil">
+        <a href="#diseno">Diseño</a>
         <a href="#arquitectura">Arquitectura</a>
         <a href="#despliegue">Despliegue</a>
         <a href="#especificaciones">Especificaciones</a>
@@ -142,6 +145,57 @@
             Caldera móvil pirotubular Neumann sobre skid estructural. Lista para transportar, izar y entregar potencia térmica continua en terreno.
           </p>
           <a class="btn-primary" href="#cotizar">Solicitar cotización</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-sequence" id="diseno" aria-label="Recorrido interactivo por el diseño de la caldera móvil Neumann">
+      <div class="scroll-sequence-sticky">
+        <canvas
+          class="scroll-sequence-canvas"
+          id="boiler-sequence-canvas"
+          width="1280"
+          height="720"
+          aria-hidden="true"
+        ></canvas>
+        <div class="scroll-sequence-vignette" aria-hidden="true"></div>
+
+        <div class="scroll-sequence-cards">
+          <article class="glass-card glass-card-bl" data-start="0.06" data-end="0.25">
+            <h2>Ingeniería sobre skid</h2>
+            <p>
+              Caldera pirotubular ensamblada sobre bastidor de perfil pesado con cabina en aluminio acanalado que protege el quemador diésel en traslado, izaje e intemperie.
+            </p>
+            <p class="glass-card-meta">Despliegue directo sobre radier industrial sin obras civiles</p>
+          </article>
+
+          <article class="glass-card glass-card-br" data-start="0.30" data-end="0.49">
+            <h2>Control y presión estable</h2>
+            <p>
+              Columna de nivel visual, manómetros y válvulas superiores de acceso inmediato para entregar vapor continuo hasta 10 bar y 185 °C en línea de proceso.
+            </p>
+            <p class="glass-card-meta">2,2 MW (2.200 kW) de potencia térmica continua a diésel</p>
+          </article>
+
+          <article class="glass-card glass-card-tl" data-start="0.54" data-end="0.73">
+            <h2>Cuerpo en acero inoxidable</h2>
+            <p>
+              Vaso de presión horizontal aislado térmicamente con revestimiento inoxidable satinado y flejes tensores que reducen al mínimo la pérdida calórica exterior.
+            </p>
+            <p class="glass-card-meta">Unidad PT-4V10 probada en fábrica en Talcahuano</p>
+          </article>
+
+          <article class="glass-card glass-card-bl" data-start="0.78" data-end="0.96">
+            <h2>Combustión y acceso frontal</h2>
+            <p>
+              Cámara frontal en acero negro mate con ductos inclinados de evacuación de gases y apertura despejada para inspeccionar haces tubulares con rapidez.
+            </p>
+            <p class="glass-card-meta">Disponible en arriendo de emergencia, mantención o llave en mano</p>
+          </article>
+        </div>
+
+        <div class="scroll-sequence-progress" aria-hidden="true">
+          <span class="scroll-sequence-progress-bar" id="sequence-progress-bar"></span>
         </div>
       </div>
     </section>
@@ -578,6 +632,7 @@
       </div>
 
       <nav class="footer-nav" aria-label="Navegación de pie de página">
+        <a href="#diseno">Diseño</a>
         <a href="#arquitectura">Arquitectura</a>
         <a href="#despliegue">Despliegue</a>
         <a href="#especificaciones">Especificaciones</a>
