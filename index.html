@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEUmann | Caldera Móvil Industrial PT-4V10</title>
+  <meta name="description" content="Caldera móvil pirotubular Neumann sobre skid estructural. Potencia térmica continua de 2,2 MW lista para transportar, izar y operar en terreno.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('neumann-theme');
+      document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="NEUmann Plantas y Equipos Térmicos">
+        <img
+          class="brand-logo brand-logo-hero"
+          src="img/LOGONEUMANNTRANS.png"
+          alt="NEUmann Plantas y Equipos Térmicos"
+          width="400"
+          height="100"
+        >
+        <img
+          class="brand-logo brand-logo-dark"
+          src="img/LOGONEUMANNNG.png"
+          alt="NEUmann Plantas y Equipos Térmicos"
+          width="400"
+          height="100"
+        >
+        <img
+          class="brand-logo brand-logo-light"
+          src="img/LOGONEUMANNBL.png"
+          alt="NEUmann Plantas y Equipos Térmicos"
+          width="400"
+          height="100"
+        >
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#arquitectura">Arquitectura</a>
+          <a href="#despliegue">Despliegue</a>
+          <a href="#especificaciones">Especificaciones</a>
+          <a href="#cotizar">Cotizar</a>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Cambiar a modo claro"
+        >
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Modo claro</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Navegación móvil">
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#despliegue">Despliegue</a>
+        <a href="#especificaciones">Especificaciones</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button
+          type="button"
+          class="theme-toggle theme-toggle-mobile"
+          id="theme-toggle-mobile"
+          role="switch"
+          aria-checked="false"
+          aria-label="Cambiar a modo claro"
+        >
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Modo claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-label="Presentación caldera móvil Neumann">
+      <div class="hero-media">
+        <video
+          class="hero-video"
+          id="hero-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          poster="img/CalderaIndustrialAmanecer2K.jpg"
+          aria-label="Video de la caldera móvil industrial Neumann al amanecer en planta forestal"
+        >
+          <source src="assets/CalderaPortada.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim-top" aria-hidden="true"></div>
+        <div class="hero-scrim-corner" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>Vapor industrial donde tu planta lo necesita</h1>
+          <p class="hero-lead">
+            Caldera móvil pirotubular Neumann sobre skid estructural. Lista para transportar, izar y entregar potencia térmica continua en terreno.
+          </p>
+          <a class="btn-primary" href="#cotizar">Solicitar cotización</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="arquitectura">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Ingeniería térmica integrada en una sola unidad</h2>
+          <p>
+            Cada componente conserva la disposición real de fábrica sobre un bastidor rígido, protegiendo quemador, instrumentación y cuerpo de presión desde el traslado hasta la puesta en marcha.
+          </p>
+        </div>
+
+        <div class="studio-stage reveal">
+          <div class="studio-frame">
+            <img
+              src="img/CalderaIndustrialEstudio2K.jpg"
+              alt="Vista de estudio de la caldera móvil industrial Neumann mostrando cabina técnica, cuerpo en acero inoxidable, válvulas y skid"
+              width="2752"
+              height="1536"
+              loading="lazy"
+            >
+
+            <button
+              type="button"
+              class="hotspot is-active"
+              data-part="cabina"
+              style="left: 26%; top: 53%;"
+              aria-label="Inspeccionar Cabina técnica protegida"
+              aria-pressed="true"
+            >
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-dot" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              class="hotspot"
+              data-part="control"
+              style="left: 35%; top: 33%;"
+              aria-label="Inspeccionar Instrumentación y válvulas de operación"
+              aria-pressed="false"
+            >
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-dot" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              class="hotspot"
+              data-part="cuerpo"
+              style="left: 52%; top: 40%;"
+              aria-label="Inspeccionar Cuerpo pirotubular en acero inoxidable"
+              aria-pressed="false"
+            >
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-dot" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              class="hotspot"
+              data-part="gases"
+              style="left: 82%; top: 33%;"
+              aria-label="Inspeccionar Cámara frontal y evacuación de gases"
+              aria-pressed="false"
+            >
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-dot" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              class="hotspot"
+              data-part="skid"
+              style="left: 55%; top: 75%;"
+              aria-label="Inspeccionar Skid estructural transportable"
+              aria-pressed="false"
+            >
+              <span class="hotspot-ring" aria-hidden="true"></span>
+              <span class="hotspot-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="anatomy-controls">
+            <div class="segmented-bar" role="tablist" aria-label="Componentes de la caldera">
+              <button
+                type="button"
+                role="tab"
+                id="tab-cabina"
+                aria-selected="true"
+                aria-controls="anatomy-readout"
+                data-part="cabina"
+                class="segmented-tab is-active"
+              >
+                Cabina técnica
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-control"
+                aria-selected="false"
+                aria-controls="anatomy-readout"
+                data-part="control"
+                class="segmented-tab"
+              >
+                Instrumentación
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-cuerpo"
+                aria-selected="false"
+                aria-controls="anatomy-readout"
+                data-part="cuerpo"
+                class="segmented-tab"
+              >
+                Cuerpo inoxidable
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-gases"
+                aria-selected="false"
+                aria-controls="anatomy-readout"
+                data-part="gases"
+                class="segmented-tab"
+              >
+                Evacuación de gases
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-skid"
+                aria-selected="false"
+                aria-controls="anatomy-readout"
+                data-part="skid"
+                class="segmented-tab"
+              >
+                Skid estructural
+              </button>
+            </div>
+
+            <div class="anatomy-readout" id="anatomy-readout" role="tabpanel" aria-live="polite" aria-labelledby="tab-cabina">
+              <div class="readout-main">
+                <h3 id="anatomy-title">Cabina técnica protegida</h3>
+                <p id="anatomy-desc">
+                  Recinto en aluminio acanalado que resguarda el quemador diésel, tren de combustible y automatización frente a intemperie y polvo industrial.
+                </p>
+              </div>
+              <div class="readout-meta">
+                <span class="meta-label">Función clave</span>
+                <p id="anatomy-attr">Protección integral para operación continua a la intemperie.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="despliegue">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Del taller a tu planta sin detener la producción</h2>
+        </div>
+
+        <div class="editorial-rows">
+          <article class="editorial-row reveal">
+            <figure class="editorial-media media-landscape">
+              <img
+                src="img/Caldera3.jpg"
+                alt="Caldera móvil Neumann cargada sobre rampla junto a estanques auxiliares lista para despacho por carretera"
+                width="940"
+                height="693"
+                loading="lazy"
+              >
+            </figure>
+            <div class="editorial-copy">
+              <h3>Transporte directo sobre rampla</h3>
+              <p>
+                La unidad viaja ensamblada sobre camión plano junto a estanques auxiliares de agua y combustible, evitando obras civiles extensas y reduciendo los tiempos de habilitación en faena.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row editorial-row-reverse reveal">
+            <div class="editorial-copy">
+              <h3>Izaje limpio y emplazamiento rápido</h3>
+              <p>
+                Su skid estructural admite maniobra directa con grúa móvil desde puntos de izaje integrados, permitiendo posicionar el equipo sobre radier industrial en aserraderos, plantas madereras y agroindustrias.
+              </p>
+            </div>
+            <figure class="editorial-media media-portrait">
+              <img
+                src="img/Caldera2.jpg"
+                alt="Grúa telescópica realizando el izaje de la caldera móvil Neumann sobre su bastidor metálico"
+                width="855"
+                height="1028"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="editorial-row reveal">
+            <figure class="editorial-media media-landscape">
+              <img
+                src="img/Caldera1.jpg"
+                alt="Caldera Neumann en nave industrial junto a tablero eléctrico de doble puerta e intercambiador auxiliar"
+                width="960"
+                height="706"
+                loading="lazy"
+              >
+            </figure>
+            <div class="editorial-copy">
+              <h3>Control automatizado y respaldo de fábrica</h3>
+              <p>
+                Probada en taller en Talcahuano con tablero eléctrico de doble puerta, líneas de proceso e intercambiadores auxiliares bajo más de 30 años de ingeniería térmica Neumann.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="especificaciones">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Potencia estable bajo demanda industrial</h2>
+        </div>
+
+        <div class="specs-grid">
+          <div class="profiles-column reveal">
+            <div class="segmented-bar segmented-bar-compact" role="tablist" aria-label="Modalidades de operación">
+              <button
+                type="button"
+                role="tab"
+                id="mode-tab-emergencia"
+                aria-selected="true"
+                aria-controls="mode-panel"
+                data-mode="emergencia"
+                class="segmented-tab is-active"
+              >
+                Arriendo de emergencia
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="mode-tab-mantencion"
+                aria-selected="false"
+                aria-controls="mode-panel"
+                data-mode="mantencion"
+                class="segmented-tab"
+              >
+                Mantención programada
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="mode-tab-llave"
+                aria-selected="false"
+                aria-controls="mode-panel"
+                data-mode="llave"
+                class="segmented-tab"
+              >
+                Planta llave en mano
+              </button>
+            </div>
+
+            <div class="mode-panel" id="mode-panel" role="tabpanel" aria-live="polite" aria-labelledby="mode-tab-emergencia">
+              <h3 id="mode-title">Continuidad inmediata ante detenciones imprevistas</h3>
+              <p id="mode-desc">
+                Restituye el suministro de vapor en línea de proceso cuando una caldera fija queda fuera de servicio, evitando pérdidas de producción y turnos detenidos.
+              </p>
+              <ul class="mode-list" id="mode-list">
+                <li>Despacho rápido en configuración móvil sobre skid</li>
+                <li>Operación autónoma a diésel con presión estable de hasta 10 bar</li>
+                <li>Puesta en marcha coordinada con el equipo técnico de planta</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-column reveal">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Parámetro técnico</th>
+                  <th scope="col">Especificación unidad de referencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Modelo de referencia</td>
+                  <td class="num">PT-4V10</td>
+                </tr>
+                <tr>
+                  <td>Tipo de caldera</td>
+                  <td>Pirotubular agua-vapor móvil</td>
+                </tr>
+                <tr>
+                  <td>Potencia térmica</td>
+                  <td class="num">2,2 MW (2.200 kW)</td>
+                </tr>
+                <tr>
+                  <td>Presión máxima de operación</td>
+                  <td class="num">10 bar</td>
+                </tr>
+                <tr>
+                  <td>Temperatura máxima</td>
+                  <td class="num">185 °C</td>
+                </tr>
+                <tr>
+                  <td>Combustible</td>
+                  <td>Diésel</td>
+                </tr>
+                <tr>
+                  <td>Estructura</td>
+                  <td>Skid metálico con cabina técnica integrada</td>
+                </tr>
+                <tr>
+                  <td>Aplicación habitual</td>
+                  <td>Industria forestal, maderera y agroindustrial</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface section-quote" id="cotizar">
+      <div class="container">
+        <div class="quote-grid">
+          <div class="quote-copy reveal">
+            <h2>Evalúa la disponibilidad para tu faena</h2>
+            <p>
+              Coordina el arriendo temporal, respaldo por mantención o suministro llave en mano directamente con ingeniería Neumann en Talcahuano, Chile.
+            </p>
+            <dl class="quote-facts">
+              <div>
+                <dt>Base de ingeniería</dt>
+                <dd>Talcahuano, Región del Biobío, Chile</dd>
+              </div>
+              <div>
+                <dt>Cobertura</dt>
+                <dd>Despacho carretero para plantas forestales y agroindustriales</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="quote-form-wrap reveal">
+            <form id="quote-form" class="quote-form" novalidate>
+              <div class="form-field">
+                <label for="nombre-empresa">Nombre y empresa</label>
+                <input
+                  type="text"
+                  id="nombre-empresa"
+                  name="nombreEmpresa"
+                  autocomplete="name"
+                  required
+                  placeholder="Ej. Rodrigo Paredes, Aserradero Sur"
+                >
+                <span class="field-error" id="error-nombre" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="correo">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="correo"
+                  name="correo"
+                  autocomplete="email"
+                  required
+                  placeholder="nombre@empresa.cl"
+                >
+                <span class="field-error" id="error-correo" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="modalidad">Modalidad requerida</label>
+                <select id="modalidad" name="modalidad">
+                  <option value="Arriendo de emergencia">Arriendo de emergencia</option>
+                  <option value="Respaldo por mantención">Respaldo por mantención</option>
+                  <option value="Compra llave en mano">Compra llave en mano</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="detalles">Detalles de tu planta o requerimiento térmico</label>
+                <textarea
+                  id="detalles"
+                  name="detalles"
+                  rows="4"
+                  placeholder="Presión de trabajo, ubicación de faena o fecha estimada de ingreso"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">Preparar solicitud técnica</button>
+            </form>
+
+            <div class="quote-confirmation" id="quote-confirmation" hidden aria-live="polite">
+              <h3>Resumen técnico preparado</h3>
+              <p>
+                Tu solicitud quedó registrada localmente en esta sesión para presentar los antecedentes ante Neumann Plantas y Equipos Térmicos.
+              </p>
+              <dl class="confirmation-summary" id="confirmation-summary"></dl>
+              <button type="button" class="btn-reset" id="reset-quote">Nueva consulta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio" aria-label="Volver al inicio">
+          <img
+            class="brand-logo brand-logo-dark"
+            src="img/LOGONEUMANNNG.png"
+            alt="NEUmann Plantas y Equipos Térmicos"
+            width="400"
+            height="100"
+          >
+          <img
+            class="brand-logo brand-logo-light"
+            src="img/LOGONEUMANNBL.png"
+            alt="NEUmann Plantas y Equipos Térmicos"
+            width="400"
+            height="100"
+          >
+        </a>
+        <p class="footer-location">Talcahuano, Chile</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navegación de pie de página">
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#despliegue">Despliegue</a>
+        <a href="#especificaciones">Especificaciones</a>
+        <a href="#cotizar">Cotizar</a>
+      </nav>
+
+      <p class="footer-copy">NEUmann Plantas y Equipos Térmicos. Soluciones térmicas industriales.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
